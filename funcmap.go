@@ -7,12 +7,13 @@ import (
 	"strings"
 	"text/template"
 
-	sprig "github.com/Masterminds/sprig/v3"
+	"github.com/go-sprout/sprout"
+	"github.com/go-sprout/sprout/group/all"
 )
 
 func funcMap() template.FuncMap {
-	// NOTE: FuncMap is for html/template, TxtFuncMap is for text/template
-	funcMap := sprig.TxtFuncMap()
+	handler := sprout.New(sprout.WithGroups(all.RegistryGroup()))
+	funcMap := template.FuncMap(handler.Build())
 
 	// add (meta-)functions to describe functions
 	// TODO: include built-in funcs
